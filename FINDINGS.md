@@ -1,12 +1,13 @@
 # Planted findings: cw-test-js
 
-55 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
+72 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
 
 | Type | Planted |
 |---|---|
 | SAST | 7 |
 | SCA | 5 |
 | CBOM | 16 |
+| AI-BOM | 17 |
 | IaC | 16 |
 | Secrets | 11 |
 
@@ -53,6 +54,28 @@
 | cbom-15 | RSA-1024 private key | `qa-fixtures/crypto/certs/weak.key` |
 | cbom-16 | EC-P-256 private key | `qa-fixtures/crypto/certs/ec.key` |
 
+## AI-BOM: AI in use
+
+| # | Kind | Asset | Location |
+|---|---|---|---|
+| aibom-01 | Model | gpt-4o-mini | `qa-fixtures/ai/aiUse.ts:13` |
+| aibom-02 | Model | text-embedding-3-small | `qa-fixtures/ai/aiUse.ts:17` |
+| aibom-03 | Model | claude-sonnet-4-5 | `qa-fixtures/ai/aiUse.ts:20` |
+| aibom-04 | Model | llama3.1:8b | `qa-fixtures/ai/aiUse.ts:26` |
+| aibom-05 | Model | facebook/bart-large-cnn | `qa-fixtures/ai/aiUse.ts:31` |
+| aibom-06 | Model | tiny-qa.gguf | `qa-fixtures/ai/models/tiny-qa.gguf` |
+| aibom-07 | AI service | Anthropic API | `qa-fixtures/ai/aiUse.ts:2` |
+| aibom-08 | AI service | Hugging Face Inference | `qa-fixtures/ai/aiUse.ts:3` |
+| aibom-09 | AI service | Ollama | `qa-fixtures/ai/aiUse.ts:4` |
+| aibom-10 | AI service | OpenAI API | `qa-fixtures/ai/aiUse.ts:5` |
+| aibom-11 | AI service | Mistral AI API | `qa-fixtures/ai/aiUse.ts:35` |
+| aibom-12 | Library | @anthropic-ai/sdk 0.68.0 | `qa-fixtures/ai/aiUse.ts:2` |
+| aibom-13 | Library | @huggingface/inference 4.13.0 | `qa-fixtures/ai/aiUse.ts:3` |
+| aibom-14 | Library | ollama 0.6.2 | `qa-fixtures/ai/aiUse.ts:4` |
+| aibom-15 | Library | openai 6.8.0 | `qa-fixtures/ai/aiUse.ts:5` |
+| aibom-16 | MCP server | @modelcontextprotocol/server-github | `qa-fixtures/ai/.mcp.json:3` |
+| aibom-17 | MCP server | docs | `qa-fixtures/ai/.mcp.json:8` |
+
 ## IaC: misconfigurations
 
 | # | CodeWatch rule | Finding | Location |
@@ -96,6 +119,8 @@ Safe code next to the flaws. A finding here is a false positive.
 
 - `qa-fixtures/sast/server.ts:35`: Parameterized query (not CWE-89)
 - `qa-fixtures/secrets/app.env:6`: Placeholder, not a secret
+- `qa-fixtures/ai/aiUse.ts:7`: Model name in a comment (not AI)
+- `qa-fixtures/ai/aiUse.ts:8`: A printer model, not an AI model (not AI)
 
 ## What else a scan shows
 
