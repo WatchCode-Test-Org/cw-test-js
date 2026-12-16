@@ -9,7 +9,7 @@
  "how_to_read": "findings: planted flaws CodeWatch should report. detected_today: whether CI kit 0.8.0 reported it on 2026-12-15 (secrets with full Git history). must_not_report: safe code; a finding there is a false positive. totals_today: every result in the repo, including upstream code that is not listed here.",
  "totals_today": {
   "sast": 56,
-  "sca": 164,
+  "sca": 165,
   "cbom": 27,
   "aibom": 30,
   "iac": 179,
